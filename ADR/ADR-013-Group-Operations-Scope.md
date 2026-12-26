@@ -3,8 +3,8 @@
 **Document ID:** ADR-013  
 **Document Classification:** Architecture Decision Record  
 **Owner:** Chief Software Architect  
-**Status:** Proposed — accepted when the Product Owner merges this document  
-**Version:** 0.1  
+**Status:** Accepted (Product Owner, 2026-12-26)  
+**Version:** 1.0  
 **Created:** 2026-12-26  
 **Last Updated:** 2026-12-26  
 **Next Review:** before phase 1  
@@ -18,12 +18,12 @@
 
 # Status
 
-**Proposed.** Accepting this ADR sets the scope and the rules below. It does **not** approve any phase: each phase, each database change and each merge needs its own explicit approval.
+**Accepted** on 2026-12-26 (Knowledge Base PR #18). It sets the scope and the rules below. It does **not** approve any phase: each phase, each database change and each merge needs its own explicit approval.
 
 | Phase | Risk | Content | State |
 |---|---|---|---|
-| 0 | Low | Two analytics figures: collection rate, planned treatment not done | In review (pull requests open, not merged) |
-| 1 | Medium | The clinician who performed the work, on each charge | Planned |
+| 0 | Low | Two analytics figures: collection rate, planned treatment not done | **Implemented** on `main` (backend `748103e`, frontend `71a13bb`, 2026-12-26) |
+| 1 | Medium | The clinician who performed the work, on each charge (`VisitCharge.performedById`, `performedByName`) | In review (pull requests open; migration `20261226190000_charge_performer` not applied) |
 | 2 | Medium | Dental lab cases | Planned — stages to be confirmed by a dentist |
 | 3 | Medium | Materials per procedure; transfers between branches | Planned |
 | 4 | High | Discounts with approval, deposits, cashier sessions | Planned |
@@ -89,6 +89,19 @@ Returned by `GET /analytics/summary`, only to holders of `billing:read` and only
 |---|---|
 | `kpis.collection` | Of the bills **issued in the period**, the share collected so far. Excludes draft and void bills, and open bills of cancelled or no-show appointments. Billed − collected = the outstanding figure of the same period. It differs from "Collected", which counts money by the day it moved |
 | `kpis.pendingTreatment` | Plan items planned or in progress, **as of now**, at the estimate taken when planned. Items without a price are counted, not valued. Null when no enabled module keeps a plan. An estimate is not money owed |
+
+## 7. Performer of a charge (phase 1)
+
+`performedById` / `performedByName` name who did the work; `orderedById` stays the member who added the line. Never guessed, never part of a total.
+
+| Line | Performer |
+|---|---|
+| Dental treatment | The clinician who marked the plan item done |
+| Endoscopy procedure | The case's endoscopist, at billing or when the report is signed. Sedation: nobody |
+| Consultation, booked service | The visit's doctor, from Start Visit; follows a reassignment |
+| Added at the desk | The clinic doctor chosen, or nobody |
+| Product | Nobody |
+| Quantity changed | Same as the line it replaces |
 
 ---
 

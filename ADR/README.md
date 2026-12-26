@@ -74,7 +74,7 @@ Architecture Decision Records shall be created for decisions involving:
 | ADR-010-Integration-Architecture.md | Integration architecture |
 | ADR-011-Multi-Specialty-Architecture.md | Multi-specialty architecture: specialty registry, clinic specialties, configurable EMR |
 | ADR-012-Endoscopy-Module.md | Endoscopy specialty module (accepted baseline 2026-11-06; no gate approved yet): decisions, architecture, clinical review CR-1 / CR-2, gates E1–E8 |
-| ADR-013-Group-Operations-Scope.md | Group operations (proposed): lab cases, chairs, cash, commissions, group dashboard — scope, ownership, money rules, phases |
+| ADR-013-Group-Operations-Scope.md | Group operations: lab cases, chairs, cash, commissions, group dashboard — scope, ownership, money rules, phases |
 
 Additional ADRs may be added as new architectural decisions arise.
 

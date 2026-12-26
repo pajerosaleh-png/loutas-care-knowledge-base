@@ -5,7 +5,7 @@ The LOUTAS AI Engineering Framework (LAEF) follows the two-level versioning mode
 
 ## 2026-12-26
 
-- ADR-013 (proposed) — Group operations: scope extension for dental groups, module ownership, money rules and phases. No phase is approved by it.
+- ADR-013 v1.0 (accepted) — Group operations: scope extension for dental groups, module ownership, money rules and phases. Phase 0 implemented; phase 1 (performer of a charge) in review.
 
 ## 2026-11-06
 
